@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>atmos. — Weather Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Top Bar: Logo Left, Search Right -->
+    <header class="top-bar">
+      <div class="logo">
+        <div class="logo-icon">⛅</div>
+        <span>atmos.</span>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="city-input" placeholder="Search for a city" autocomplete="off">
+        <button type="button" id="search-btn" class="search-btn">Search</button>
+      </div>
+    </header>
+
+    <!-- Page Title & Date -->
+    <section class="page-header">
+      <div>
+        <div class="subtitle"><span class="dot"></span> YOUR WEATHER AT A GLANCE</div>
+        <h1>Weather overview</h1>
+      </div>
+      <div class="date-pill" id="current-date">📅 Tuesday, December 8</div>
+    </section>
+
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      
+      <div class="hero-content">
+        <div class="location-tag" id="location-label">📍 California, US</div>
+        <h2 class="city-name" id="city-name">San Francisco</h2>
+        
+        <div class="temp-row">
+          <div class="temp-display">
+            <span class="main-temp" id="main-temp">18°</span><span class="temp-unit">C</span>
+          </div>
+          <span class="main-icon" id="main-icon">⛅</span>
+        </div>
+
+        <div class="weather-desc" id="weather-desc">Partly cloudy</div>
+        <div class="temp-meta" id="temp-meta">Feels like 17° &nbsp;•&nbsp; H: 19° &nbsp; L: 13°</div>
+      </div>
+
+      <div class="live-badge"><span class="dot-purple"></span> Sample forecast</div>
+    </section>
+
+    <!-- Hourly Forecast -->
+    <section class="card hourly-section">
+      <div class="card-header">
+        <h3>🕒 Hourly forecast</h3>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn-today">Today</button>
+          <button class="toggle-btn" id="btn-tomorrow">Tomorrow</button>
+        </div>
+      </div>
+      <div class="hourly-grid" id="hourly-grid"></div>
+    </section>
+
+    <!-- Bottom 2-Column Grid -->
+    <div class="bottom-grid">
+      <!-- 7-Day Forecast -->
+      <section class="card">
+        <div class="card-header">
+          <h3>📅 7-day forecast</h3>
+        </div>
+        <div class="daily-list" id="daily-list"></div>
+      </section>
+
+      <!-- Wind Card -->
+      <div class="right-column">
+        <section class="card wind-card">
+          <div class="wind-header">
+            <span class="wind-icon">🌬️</span>
+            <h3>Wind</h3>
+          </div>
+          <div class="wind-value-row">
+            <span class="wind-speed" id="hl-wind">19</span>
+            <span class="wind-unit">km/h</span>
+          </div>
+          <div class="wind-dir" id="hl-wind-dir">From the west</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
